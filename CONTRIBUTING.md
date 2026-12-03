@@ -122,6 +122,17 @@ Perubahan pada halaman login.
 - **Hindari N+1 Query**: Gunakan eager loading (`with(...)`) saat mengambil relasi Eloquent.
 - **Hindari Kode Duplikat**: Ekstrak logika yang berulang ke helper, trait, atau service.
 
+### Standar Kode Frontend (Inertia.js + Vue 3 + Tailwind CSS)
+- Gunakan `<script setup lang="ts">` pada komponen Vue 3 (`resources/js/pages/`, `resources/js/components/`, `resources/js/layouts/`).
+- Penamaan file komponen dan halaman Vue menggunakan `PascalCase.vue` (misal `Dashboard.vue`, `AppSidebar.vue`), sedangkan composable menggunakan `camelCase` dengan prefix `use` (misal `useAppearance.ts`).
+- Gunakan styling berbasis **Tailwind CSS** dan komponen UI bersama yang sudah tersedia di `resources/js/components/`.
+- Jalankan pemeriksaan format & lint frontend sebelum commit/PR:
+  ```bash
+  npm run format:check
+  npx eslint .
+  ```
+  Untuk merapikan otomatis: `npm run format` dan `npm run lint`.
+
 ### Keamanan & Kerahasiaan Data Rumah Sakit
 - **Dilarang keras** meng-commit file `.env`, kredensial database, API key, token, sertifikat, atau private key. Pastikan `.env.example` hanya berisi nama variabel tanpa nilai sensitif.
 - **Dilarang keras** memasukkan data nyata pasien, pegawai, maupun peserta magang (NIK, nomor rekam medis, nomor telepon, alamat asli, dokumen identitas) ke dalam kode, migration, seeder, atau file test. Selalu gunakan data dummy/Faker.
@@ -146,6 +157,9 @@ Perubahan pada halaman login.
 4. Jalankan pengecekan lokal sebelum push:
    ```bash
    ./vendor/bin/pint --test
+   npm run format:check
+   npx eslint .
+   npm run build
    php artisan test
    ```
 5. Push branch ke GitHub dan buka Pull Request menuju `main`:
@@ -154,8 +168,9 @@ Perubahan pada halaman login.
    ```
 
 ### Checklist Sebelum Mengajukan PR
-- [ ] Kode sudah sesuai standar PSR-12 / lulus `./vendor/bin/pint --test`.
-- [ ] Seluruh unit/feature test terkait berjalan dan lulus (`php artisan test`).
+- [ ] Kode PHP sudah sesuai standar PSR-12 / lulus `./vendor/bin/pint --test`.
+- [ ] Kode Vue/TS sudah rapi dan bebas error lint (`npm run format:check` & `npx eslint .`).
+- [ ] Build Vite (`npm run build`) dan seluruh test (`php artisan test`) lulus.
 - [ ] Tidak ada file sensitif (`.env`, key, data nyata RS) atau file debugging (`dd()`, `dump()`, `console.log`).
 - [ ] Perubahan UI disertai tangkapan layar (*screenshot*) pada deskripsi PR.
 - [ ] Pesan commit mengikuti format Conventional Commits.

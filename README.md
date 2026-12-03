@@ -1,37 +1,58 @@
 # SIM-Magang (Sistem Informasi Manajemen Magang Rumah Sakit)
 
-Repositori resmi untuk pengembangan **SIM-Magang** berbasis **Laravel / PHP**.
+Repositori resmi untuk pengembangan **SIM-Magang** menggunakan **Laravel 12 + Inertia.js + Vue 3 + Tailwind CSS**.
+
+## Stack Teknologi
+
+- **Backend**: PHP 8.2+ & Laravel 12
+- **Frontend**: Vue 3 + Inertia.js 2 + Tailwind CSS + Vite
+- **Autentikasi**: Scaffolding Login, Register, Reset Password, Verifikasi Email, dan Pengaturan Profil bawaan
+- **Database**: SQLite (default lokal), siap untuk PostgreSQL / MySQL (lihat [.env.example](./.env.example))
+- **Kualitas Kode**: Laravel Pint ([pint.json](./pint.json)), ESLint ([eslint.config.js](./eslint.config.js)), Prettier ([.prettierrc](./.prettierrc))
+
+## Setup Lokal
+
+1. Salin environment file (jika belum ada) dan pasang dependensi:
+   ```bash
+   cp .env.example .env
+   composer install
+   npm install
+   ```
+2. Siapkan kunci aplikasi, database SQLite, dan migrasi:
+   ```bash
+   php artisan key:generate
+   touch database/database.sqlite
+   php artisan migrate
+   ```
+   *(Untuk menggunakan **PostgreSQL** atau **MySQL**, ubah konfigurasi `DB_*` di `.env` mengikuti contoh pada [.env.example](./.env.example).)*
+3. Jalankan server pengembangan (Laravel + Queue + Pail + Vite):
+   ```bash
+   composer run dev
+   ```
+   Atau bangun aset produksi sekali jalan:
+   ```bash
+   npm run build
+   ```
 
 ## Standar Pengembangan & Tata Kelola Repositori
 
-Sebelum mulai berkontribusi atau menulis kode, seluruh pengembang wajib mengikuti panduan yang telah ditetapkan pada dokumen berikut:
+Seluruh pengembang wajib mengikuti panduan berikut sebelum mengajukan Pull Request:
 
 - **Panduan Kontribusi, Branching, Commit & Standar Kode**: [CONTRIBUTING.md](./CONTRIBUTING.md)
 - **Aturan Formatting PHP (Laravel Pint)**: [pint.json](./pint.json)
 - **Konsistensi Editor**: [.editorconfig](./.editorconfig)
 
-## Ringkasan Alur Kerja (GitHub Flow)
+### Ringkasan Pemeriksaan Sebelum Push
 
-1. Pastikan branch `main` lokal selalu terbaru:
-   ```bash
-   git checkout main
-   git pull origin main
-   ```
-2. Buat branch baru sesuai jenis pekerjaan (`feature/*`, `fix/*`, `chore/*`, `docs/*`):
-   ```bash
-   git checkout -b feature/nama-fitur
-   ```
-3. Gunakan format pesan commit **Conventional Commits** (contoh: `feat(absensi): tambah validasi jam masuk`).
-4. Pastikan format kode sesuai standar sebelum push:
-   ```bash
-   ./vendor/bin/pint --test
-   php artisan test
-   ```
-5. Push branch ke GitHub dan buat **Pull Request** ke `main` untuk direview.
+```bash
+./vendor/bin/pint --test
+npm run format:check
+npx eslint .
+npm run build
+php artisan test
+```
 
 ## Menghubungkan ke Remote GitHub (Setup Awal Admin)
-
-Jika repositori remote di GitHub baru dibuat, hubungkan repositori lokal ini dengan perintah:
 
 ```bash
 git remote add origin <URL_REPO_GITHUB>
